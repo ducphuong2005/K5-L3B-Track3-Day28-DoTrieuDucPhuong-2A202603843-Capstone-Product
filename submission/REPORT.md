@@ -40,16 +40,20 @@ Số đo lấy từ `results/cp2_chain.json` trên manifest `ff061c8e`, gồm 40
 
 ## 4. Quy lỗi (CP3)
 
+Nguồn: `results/cp3_attribution.json` và `results/traces_before.jsonl`, manifest `ff061c8e`, 3 seed. Bản v0 có **58/120 lượt trượt**, mỗi lượt được gắn một nhãn theo phần hỏng đầu tiên.
+
 | Nhãn | Bản v0 | Sau lần sửa 1 | Bản cuối |
 |---|---|---|---|
-| SENSE | _(điền)_ | _(điền)_ | _(điền)_ |
-| CONTRACT | _(điền)_ | _(điền)_ | _(điền)_ |
-| KNOW | _(điền)_ | _(điền)_ | _(điền)_ |
-| DECIDE | _(điền)_ | _(điền)_ | _(điền)_ |
-| ACT | _(điền)_ | _(điền)_ | _(điền)_ |
+| CHECKER | 0 | _(điền)_ | _(điền)_ |
+| SENSE | 15 | _(điền)_ | _(điền)_ |
+| CONTRACT | 30 | _(điền)_ | _(điền)_ |
+| KNOW | 9 | _(điền)_ | _(điền)_ |
+| DECIDE | 4 | _(điền)_ | _(điền)_ |
+| ACT | 0 | _(điền)_ | _(điền)_ |
 
-- `first_fix` của bản v0 = _(điền)_. Nhóm có theo không, vì sao: _(điền)_
-- Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: _(điền)_
+- `first_fix` là `CONTRACT`, đạt 30/1 = 30 lượt trượt trên mỗi đơn vị chi phí sửa. Kế hoạch CP4 là sửa chuẩn hoá ngày trước, sau đó chạy lại để xếp hạng các lỗi còn lại. `SENSE` đạt 15/1 = 15 và `KNOW` đạt 9/2 = 4,5. Kết quả khác dự đoán 5 ở CP0 vì lỗi định dạng ngày xảy ra thường xuyên hơn lỗi tra điều khoản được quy ở bước đầu tiên.
+- Ca `C-027`, seed `11`, cho thấy lỗi bị che. Bản v0 nhận ngày `26-11-2026` nên gắn `CONTRACT`. Khi chạy thử ca này với ngày được chuẩn hoá thành `2026-11-26`, bước tra cứu vẫn trả `LATE-2025` trong khi đáp án là `LATE-2026`. Nhãn chuyển sang `KNOW`.
+- AI hỗ trợ triển khai phần quy lỗi. Đã đối chiếu bằng 45 test CP3 và kiểm tra lại ca `C-027` với một thay đổi định dạng ngày chỉ áp dụng trong lần chạy thử.
 
 ## 5. Sửa lỗi và so có cặp (CP4)
 
