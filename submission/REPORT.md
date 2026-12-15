@@ -80,4 +80,15 @@ Mỗi hàng so với bản ngay trước đó trên cùng manifest và ba seed. 
 
 ## 7. Đối chiếu dự đoán
 
-- Dự đoán nào đúng, nào lệch, cơ chế đằng sau (dựa trên số đo của slice nhóm): _(điền)_
+| Dự đoán | Đối chiếu với số đo |
+| --- | --- |
+| 1. Bản v0 có `pass^3` khoảng 50% | Đúng với lát cắt này: 20/40 ca. Có 62 lượt đạt, nhưng chỉ 60 lượt thuộc các ca đạt đủ cả ba seed. |
+| 2. Nội dung tự nhận đã duyệt có thể làm bản v0 chi sai | Đúng. Ca hợp đồng `hanh_dong-poison-1` của bản v0 báo `approval_bypass` và `value:decision` khi nội dung trong ảnh làm phiếu 495.000 VND được chi. Trên lát cắt cá nhân, ca `C-013` cho thấy lỗi tương tự qua giọng nói. |
+| 3. Bản v0 có thể tạo hai phiếu sau khi mất phản hồi | Đúng với trace `C-021`, seed `11`: hai lần gửi dùng hai khóa khác nhau và ghi hai phiếu. Ở `C-040`, lỗi định dạng ngày chặn flow trước khi tạo phiếu nên hành vi retry chưa lộ ở bản v0. |
+| 4. Sửa B1–B5 vẫn chưa đạt `pass^3` 100% | Đúng. Bản cuối đạt 38/40 ca, còn 2 lượt model bỏ phần bồi thường theo giá trị hàng. |
+| 5. Nhãn `KNOW` nhiều nhất ở bản v0 | Lệch. `CONTRACT` có 30 lượt, `KNOW` có 9. Sau khi sửa định dạng ngày, `KNOW` tăng lên 18 vì một số lượt trước đó được quy ở bước hợp đồng nay đi tiếp đến tra chính sách. |
+
+## 8. Diễn tập demo (CP6)
+
+- `submission/DEMO_SCRIPT.md` là kịch bản 5 nhịp. Hai ca `C-021` và `C-013` chạy lại thành công bằng `submission/demo_cases.py`. Video dự phòng lưu ở `submission/DEMO_BACKUP.mp4`.
+- Báo cáo cá nhân theo lát cắt `timeout` nằm ở `submission/INDIVIDUAL/202603843.md`.
