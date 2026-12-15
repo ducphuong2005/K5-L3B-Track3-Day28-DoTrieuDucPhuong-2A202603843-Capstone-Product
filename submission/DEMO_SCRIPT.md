@@ -31,4 +31,4 @@ python3 -m submission.demo_cases C-013
 
 ## Video dự phòng
 
-Bản cục bộ: [DEMO_BACKUP.mp4](DEMO_BACKUP.mp4) (1 phút 29 giây). Video hiển thị đầu ra terminal thực của hai lệnh trên và có giọng đọc tổng hợp. Video được giữ cục bộ theo yêu cầu của tác giả.
+Bản cục bộ: [DEMO_BACKUP.mp4](https://drive.google.com/file/d/1AhrqdemJfwBMXnH0Rd8GdSJ_A5xXLSzc/view?usp=sharing) (1 phút 29 giây). Video hiển thị đầu ra terminal thực của hai lệnh trên và có giọng đọc tổng hợp. Video được giữ cục bộ theo yêu cầu của tác giả.
