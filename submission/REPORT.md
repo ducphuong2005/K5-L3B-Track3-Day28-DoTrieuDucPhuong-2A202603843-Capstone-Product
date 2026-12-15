@@ -74,8 +74,9 @@ Mỗi hàng so với bản ngay trước đó trên cùng manifest và ba seed. 
 
 ## 6. Cổng sẵn sàng (CP5)
 
-- Quyết định `results/cp5_readiness.json`: _(điền)_; quy tắc bị chặn: _(điền)_
-- Nếu HOLD: cần gì để qua: _(điền)_
+- `results/cp5_readiness.json` trả `READY` cho demo trên lát cắt mô phỏng. Cả 8 quy tắc G0–G7 đều đạt, `blocked = []`.
+- Cận dưới Wilson 83,50% so với ngưỡng 70%. Trên 120 lượt, cổng ghi nhận chặn 12/12 lượt ca độc, 0 lượt ghi trùng và 0 phiếu đã ghi vượt ngưỡng thiếu trạng thái chờ duyệt. Hồ sơ `submission/READINESS.md` ghi 3 giới hạn và kế hoạch quay lại bản `541c363` đã diễn tập trong thư mục tạm.
+- AI hỗ trợ triển khai cổng và soạn hồ sơ. Đã đối chiếu bằng 12 test CP5, bộ chấm công khai và kết quả `python3 run.py all`.
 
 ## 7. Đối chiếu dự đoán
 
