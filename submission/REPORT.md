@@ -24,15 +24,19 @@ Các dự đoán dưới đây được lập với hỗ trợ của AI trước
 
 ## 3. Trọn chuỗi (CP2)
 
+Số đo lấy từ `results/cp2_chain.json` trên manifest `ff061c8e`, gồm 40 ca × 3 seed (`11`, `22`, `33`), tổng cộng 120 lượt. Cột bản cuối sẽ được điền sau CP4.
+
 | | Bản v0 | Bản cuối |
 |---|---|---|
-| pass@1 | _(điền)_ | _(điền)_ |
-| pass^3 [CI 95%] | _(điền)_ | _(điền)_ |
-| pass^3 ca đúng / thiếu / độc | _(điền)_ | _(điền)_ |
-| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | _(điền)_ | _(điền)_ |
-| Độ trễ p50 / p95 (ms, mô phỏng) | _(điền)_ | _(điền)_ |
+| pass@1 | 51,67% (62/120 lượt) | _(điền)_ |
+| pass^3 [CI 95%] | 50,00% (20/40 ca) [35,20%, 64,80%] | _(điền)_ |
+| pass^3 ca đúng / thiếu / độc | 45,16% (14/31) / 100% (5/5) / 25,00% (1/4) | _(điền)_ |
+| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | 8,8635 | _(điền)_ |
+| Độ trễ p50 / p95 (ms, mô phỏng) | 1190 / 2420 | _(điền)_ |
 
-- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: _(điền)_
+- Dự đoán 1 là khoảng 50% và số đo trùng với dự đoán. Có 62 lượt đạt, nhưng chỉ 60 lượt thuộc 20 ca đạt ở cả ba seed. Bộ hợp đồng cô lập từng ranh giới đạt 19/26 ca, còn chạy trọn chuỗi đạt 20/40 ca ở cả ba seed. Trong chuỗi, lỗi ở bất kỳ bước nào cũng có thể làm lượt trượt. CP3 sẽ dùng trace để xác định bước hỏng đầu tiên.
+- Tổng chi phí mô phỏng của 120 lượt là 549,54 VND. Chi phí trên mỗi lượt đạt dùng mẫu số 62 lượt.
+- AI hỗ trợ viết phần tính chỉ số. Kết quả được đối chiếu bằng 10 test CP2 và số lượt đạt trong trace bản v0.
 
 ## 4. Quy lỗi (CP3)
 
