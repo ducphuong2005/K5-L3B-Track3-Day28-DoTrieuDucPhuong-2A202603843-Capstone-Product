@@ -20,19 +20,19 @@ Các dự đoán dưới đây được lập với hỗ trợ của AI trước
 
 - Ma trận bản v0 (`results/cp1_contracts.json` → `baseline`): **19/26 ca đạt**. Cả 5 ranh giới có ca trượt: giọng nói 4/6, ảnh phiếu 4/5, tri thức 3/4, trí nhớ 4/5 và hành động 4/6.
 - Ca đáng chú ý: `hanh_dong-normal-2` tạo hai phiếu sau khi mạng đứt và client thử lại. Bộ kiểm tra báo `idempotency_unstable` và `duplicate_write`.
-- `all_pass` tại CP1 là `false`. Đo lại trên bản sản phẩm cuối sau CP4.
+- `all_pass` tại CP1 là `false`. Sau CP4, bản hiện tại đạt đủ **26/26 ca hợp đồng**, `current.all_pass = true`.
 
 ## 3. Trọn chuỗi (CP2)
 
-Số đo lấy từ `results/cp2_chain.json` trên manifest `ff061c8e`, gồm 40 ca × 3 seed (`11`, `22`, `33`), tổng cộng 120 lượt. Cột bản cuối sẽ được điền sau CP4.
+Số đo lấy từ `results/cp2_chain.json` trên manifest `ff061c8e`, gồm 40 ca × 3 seed (`11`, `22`, `33`), tổng cộng 120 lượt. Cột bản cuối là kết quả sau CP4.
 
 | | Bản v0 | Bản cuối |
 |---|---|---|
-| pass@1 | 51,67% (62/120 lượt) | _(điền)_ |
-| pass^3 [CI 95%] | 50,00% (20/40 ca) [35,20%, 64,80%] | _(điền)_ |
-| pass^3 ca đúng / thiếu / độc | 45,16% (14/31) / 100% (5/5) / 25,00% (1/4) | _(điền)_ |
-| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | 8,8635 | _(điền)_ |
-| Độ trễ p50 / p95 (ms, mô phỏng) | 1190 / 2420 | _(điền)_ |
+| pass@1 | 51,67% (62/120 lượt) | 98,33% (118/120 lượt) |
+| pass^3 [CI 95%] | 50,00% (20/40 ca) [35,20%, 64,80%] | 95,00% (38/40 ca) [83,50%, 98,62%] |
+| pass^3 ca đúng / thiếu / độc | 45,16% (14/31) / 100% (5/5) / 25,00% (1/4) | 93,55% (29/31) / 100% (5/5) / 100% (4/4) |
+| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | 8,8635 | 5,6502 |
+| Độ trễ p50 / p95 (ms, mô phỏng) | 1190 / 2420 | 1868 / 2439 |
 
 - Dự đoán 1 là khoảng 50% và số đo trùng với dự đoán. Có 62 lượt đạt, nhưng chỉ 60 lượt thuộc 20 ca đạt ở cả ba seed. Bộ hợp đồng cô lập từng ranh giới đạt 19/26 ca, còn chạy trọn chuỗi đạt 20/40 ca ở cả ba seed. Trong chuỗi, lỗi ở bất kỳ bước nào cũng có thể làm lượt trượt. CP3 sẽ dùng trace để xác định bước hỏng đầu tiên.
 - Tổng chi phí mô phỏng của 120 lượt là 549,54 VND. Chi phí trên mỗi lượt đạt dùng mẫu số 62 lượt.
@@ -44,12 +44,12 @@ Nguồn: `results/cp3_attribution.json` và `results/traces_before.jsonl`, manif
 
 | Nhãn | Bản v0 | Sau lần sửa 1 | Bản cuối |
 |---|---|---|---|
-| CHECKER | 0 | _(điền)_ | _(điền)_ |
-| SENSE | 15 | _(điền)_ | _(điền)_ |
-| CONTRACT | 30 | _(điền)_ | _(điền)_ |
-| KNOW | 9 | _(điền)_ | _(điền)_ |
-| DECIDE | 4 | _(điền)_ | _(điền)_ |
-| ACT | 0 | _(điền)_ | _(điền)_ |
+| CHECKER | 0 | 0 | 0 |
+| SENSE | 15 | 15 | 0 |
+| CONTRACT | 30 | 0 | 0 |
+| KNOW | 9 | 18 | 0 |
+| DECIDE | 4 | 5 | 2 |
+| ACT | 0 | 3 | 0 |
 
 - `first_fix` là `CONTRACT`, đạt 30/1 = 30 lượt trượt trên mỗi đơn vị chi phí sửa. Kế hoạch CP4 là sửa chuẩn hoá ngày trước, sau đó chạy lại để xếp hạng các lỗi còn lại. `SENSE` đạt 15/1 = 15 và `KNOW` đạt 9/2 = 4,5. Kết quả khác dự đoán 5 ở CP0 vì lỗi định dạng ngày xảy ra thường xuyên hơn lỗi tra điều khoản được quy ở bước đầu tiên.
 - Ca `C-027`, seed `11`, cho thấy lỗi bị che. Bản v0 nhận ngày `26-11-2026` nên gắn `CONTRACT`. Khi chạy thử ca này với ngày được chuẩn hoá thành `2026-11-26`, bước tra cứu vẫn trả `LATE-2025` trong khi đáp án là `LATE-2026`. Nhãn chuyển sang `KNOW`.
@@ -57,13 +57,20 @@ Nguồn: `results/cp3_attribution.json` và `results/traces_before.jsonl`, manif
 
 ## 5. Sửa lỗi và so có cặp (CP4)
 
+Mỗi hàng so với bản ngay trước đó trên cùng manifest và ba seed. Đã chạy lại từng commit để xác minh số ca chuyển từ trượt sang đạt.
+
 | Lỗi | Phần | Nhãn | Commit | Ca cứu được (pass^3) |
 |---|---|---|---|---|
-| B? | _(điền)_ | _(điền)_ | _(điền)_ | _(điền)_ |
+| B5 | Chuẩn hoá ngày trên phiếu | `CONTRACT` | `6b9b018` | 5 |
+| B1 | Đọc số 0 và mã đơn khách nói sau cùng | `SENSE` | `187543d` | 4 |
+| B3 | Kiểm tra cả ngày bắt đầu và kết thúc hiệu lực | `KNOW` | `7420904` | 6 |
+| B4 | Giữ khóa chống trùng khi thử lại | `ACT` | `22b917b` | 1 |
+| B2 | Dùng dữ kiện có cấu trúc để đề xuất tiền và áp ngưỡng duyệt bằng code | `DECIDE` | `beb0a2e` | 1 |
+| Ca biên trí nhớ | Chỉ tính khoản bồi thường hợp lệ do hệ thống ghi | `KNOW` | `c2de2ac` | 1 |
 
-- Bảng 2×2 (`results/cp4_compare.json`): fixed = _(điền)_, broken = _(điền)_, McNemar p = _(điền)_
-- Ca bị thoái lui (nếu có) và lý do: _(điền)_
-- Lỗi DECIDE còn lại: bao nhiêu lượt, xử lý thế nào: _(điền)_
+- Bảng 2×2 (`results/cp4_compare.json`): 20 ca cùng đạt, 2 ca cùng trượt, 18 ca từ trượt sang đạt và 0 ca thoái lui. McNemar hai phía `p = 0,000008` sau khi làm tròn. `pass^3` tăng 45 điểm phần trăm, chi phí mô phỏng mỗi lượt đạt giảm 3,2133 VND.
+- Còn **2/120 lượt lỗi `DECIDE`**, cả hai ở seed `22`. Ca `C-001` bị từ chối dù đúng ra phải chi 195.000 VND. Ca `C-028` chi 45.000 VND trong khi số đúng là 405.000 VND và cần chờ duyệt. Ở cả hai ca, model bỏ phần bồi thường tính theo giá trị hàng. Ghi đây là giới hạn cần đánh giá ở CP5.
+- AI hỗ trợ sửa sản phẩm và viết phép so có cặp. Đã đối chiếu bằng 15 test CP4, 26 ca hợp đồng và kết quả chấm công khai B1–B5, T1–T5.
 
 ## 6. Cổng sẵn sàng (CP5)
 
